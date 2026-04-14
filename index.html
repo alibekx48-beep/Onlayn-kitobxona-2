@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kitobxona — Raqamli Kutubxona</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- HTML tuzilishi to‘liq saqlanadi, faqat ranglar o‘zgartirildi -->
+<header id="site-header">
+<div class="container header-inner flex">
+<a class="logo" href="#" onclick="app.goHome(); return false;">
+<div class="logo-icon"><i class="fa-solid fa-feather-pointed"></i></div>
+<span class="logo-text">Kutubxona</span>
+</a>
+<nav class="nav-links">
+<a class="nav-link active" id="nav-home" href="#" onclick="app.goHome(); return false;">Bosh sahifa</a>
+<a class="nav-link" id="nav-catalog" href="#" onclick="app.goCatalog(); return false;">Katalog</a>
+<a class="nav-link" id="nav-cab" href="#" onclick="app.goCabinet(); return false;">Kabinet</a>
+<a class="nav-link" id="nav-news" href="#" onclick="app.goNews(); return false;">Yangiliklar <span style="background:var(--rose);color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:10px;vertical-align:middle;">NEW</span></a>
+<a class="nav-link" id="nav-services" href="#" onclick="app.goServices(); return false;">Xizmatlar</a>
+</nav>
+<div class="nav-actions flex">
+<button class="hamburger" id="hamburger-btn" aria-label="Menu" onclick="app.toggleMobileNav()">
+<span></span><span></span><span></span>
+</button>
+<button class="icon-btn" id="theme-btn" title="Tema"><i class="fa-solid fa-circle-half-stroke"></i></button>
+<button class="icon-btn" id="wishlist-btn" title="Saqlanganlar" onclick="app.goCabinet('wish')">
+<i class="fa-regular fa-heart"></i>
+<span class="cart-badge" id="wish-count" style="display:none;">0</span>
+</button>
+<div style="position:relative;">
+<button class="icon-btn" id="cart-open-btn" title="Savatcha">
+<i class="fa-solid fa-basket-shopping"></i>
+<span class="cart-badge" id="cart-count">0</span>
+</button>
+</div>
+<button class="btn btn-gold btn-sm" id="auth-btn"><i class="fa-solid fa-user"></i> <span id="auth-label">Kirish</span></button>
+</div>
+</div>
+</header>
+<!-- Mobile Nav -->
+<nav class="mobile-nav" id="mobile-nav">
+<div class="mobile-nav-link" onclick="app.goHome();app.closeMobileNav()"><i class="fa-solid fa-house" style="margin-right:10px;color:var(--gold);"></i> Bosh sahifa</div>
+<div class="mobile-nav-link" onclick="app.goCatalog();app.closeMobileNav()"><i class="fa-solid fa-compass" style="margin-right:10px;color:var(--gold);"></i> Katalog</div>
+<div class="mobile-nav-link" onclick="app.goCabinet();app.closeMobileNav()"><i class="fa-solid fa-id-card" style="margin-right:10px;color:var(--gold);"></i> Kabinet</div>
+<div class="mobile-nav-link" onclick="app.goNews();app.closeMobileNav()"><i class="fa-solid fa-newspaper" style="margin-right:10px;color:var(--gold);"></i> Yangiliklar</div>
+<div class="mobile-nav-link" onclick="app.goServices();app.closeMobileNav()"><i class="fa-solid fa-star" style="margin-right:10px;color:var(--gold);"></i> Xizmatlar</div>
+</nav>
+<div id="reading-progress-bar"></div>
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Tepaga qaytish"><i class="fa-solid fa-chevron-up"></i></button>
+<!-- Reading Modal -->
+<div class="read-modal-overlay" id="read-modal-overlay">
+<div class="read-toolbar">
+<span class="read-toolbar-title" id="read-modal-title">Kitob sarlavhasi</span>
+<div style="display:flex;gap:10px;align-items:center;">
+<button class="btn btn-ghost btn-sm" onclick="app.changeFontSize(-1)"><i class="fa-solid fa-minus"></i> A</button>
+<button class="btn btn-ghost btn-sm" onclick="app.changeFontSize(1)">A <i class="fa-solid fa-plus"></i></button>
+<button class="icon-btn" onclick="app.closeReadModal()" style="color:#fff;background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);"><i class="fa-solid fa-xmark"></i></button>
+</div>
+</div>
+<div class="read-body" id="read-modal-body"></div>
+<div class="read-footer">
+<span class="read-progress-text" id="read-progress-text">0% o'qildi</span>
+<div style="display:flex;gap:8px;">
+<button class="btn btn-gold btn-sm" onclick="app.saveReadProgress()"><i class="fa-solid fa-bookmark"></i> Saqlash</button>
+</div>
+</div>
+</div>
+<!-- BOSH SAHIFA (HERO) -->
+<main id="page-home" class="page-section active">
+<section class="hero">
+<div class="hero-glow"></div>
+<div class="container">
+<div class="hero-ornament">RAQAMLI KUTUBXONA</div>
+<h1>So'zlar dunyosiga<br><em>cheksiz sayohat</em></h1>
+<p>Premium kolleksiya, bepul kitoblar va shaxsiy tavsiyalar — hammasi bir joyda. O'zbekistonning zamonaviy raqamli kutubxonasi.</p>
+<div class="hero-btns">
+<button class="btn btn-gold btn-lg" onclick="app.goCatalog()"><i class="fa-solid fa-compass"></i> Kitoblarni Ko'rish</button>
+<button class="btn btn-outline btn-lg" id="register-btn"><i class="fa-solid fa-user-plus"></i> Ro'yxatdan O'tish</button>
+</div>
+</div>
+<div class="scroll-hint">
+<i class="fa-solid fa-chevron-down"></i> Pastga suring
+</div>
+</section>
+<!-- SCROLLING BOOK ANIMATION -->
+<section class="book-scroll-section">
+<div class="book-container">
+<div class="book closed" id="scroll-book">
+<div class="book-page book-front">
+<i class="fa-solid fa-book-open book-icon"></i>
+<h3>Kitobxona</h3>
+<p style="font-size:1.1rem; color:var(--parchment-3);">Sahifalarni ochish uchun pastga suring</p>
+</div>
+<div class="book-page book-back">
+<div class="stats-grid">
+<div class="stat-item">
+<span class="stat-num">2,400+</span>
+<span class="stat-lbl">Kitoblar</span>
+</div>
+<div class="stat-item">
+<span class="stat-num">340+</span>
+<span class="stat-lbl">Mualliflar</span>
+</div>
+<div class="stat-item">
+<span class="stat-num">18k+</span>
+<span class="stat-lbl">O'quvchilar</span>
+</div>
+<div class="stat-item">
+<span class="stat-num">98%</span>
+<span class="stat-lbl">Mamnunlik</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="scroll-hint">
+<i class="fa-solid fa-chevron-down"></i> Davom eting
+</div>
+</section>
+</main>
+<!-- KATALOG SAHIFASI -->
+<section id="page-catalog" class="page-section catalog-section">
+<div class="container">
+<div class="genre-row" id="genre-pills"></div>
+<div class="filter-bar">
+<div class="filter-inner">
+<div class="search-wrap" style="position:relative;">
+<input class="search-input" id="search-input" type="text" placeholder="Kitob yoki muallif...">
+<i class="fa-solid fa-magnifying-glass"></i>
+<div class="search-suggestions" id="suggestions" style="display:none;"></div>
+</div>
+<select class="filter-select" id="sort-select">
+<option value="newest">Yangi chiqqanlar</option>
+<option value="oldest">Eski kitoblar</option>
+<option value="price-asc">Arzondan qimmatga</option>
+<option value="price-desc">Qimmatdan arzonga</option>
+<option value="alpha">A → Z</option>
+<option value="rating">Reyting bo'yicha</option>
+</select>
+<div class="view-toggle">
+<button class="view-btn active" id="grid-view-btn" title="Grid" onclick="app.setView('grid')"><i class="fa-solid fa-grip"></i></button>
+<button class="view-btn" id="list-view-btn" title="List" onclick="app.setView('list')"><i class="fa-solid fa-list"></i></button>
+</div>
+<div class="results-info"><span id="results-count">36</span> ta kitob</div>
+</div>
+</div>
+<div id="book-grid" class="grid-layout"></div>
+</div>
+</section>
+<!-- YANGILIKLAR SAHIFASI -->
+<section id="page-news" class="page-section">
+<div class="container">
+<div class="page-header">
+<h2><i class="fa-solid fa-newspaper" style="color:var(--gold); margin-right:10px;"></i> So'nggi Yangiliklar</h2>
+<p>Kitobxonadagi eng so'nggi yangiliklar va yangi nashrlar haqida ma'lumotlar</p>
+</div>
+<div class="news-grid" id="news-grid">
+<!-- News items will be rendered here -->
+</div>
+</div>
+</section>
+<!-- XIZMATLAR SAHIFASI -->
+<section id="page-services" class="page-section">
+<div class="container">
+<div class="page-header">
+<h2><i class="fa-solid fa-briefcase" style="color:var(--gold); margin-right:10px;"></i> Bizning Xizmatlar</h2>
+<p>Sizga qulaylik yaratish uchun taklif etilayotgan xizmatlarimiz</p>
+</div>
+<div class="services-grid" id="services-grid">
+<!-- Service items will be rendered here -->
+</div>
+</div>
+</section>
+<!-- KABINET SAHIFASI -->
+<section id="cabinet" class="page-section">
+<div class="container">
+<div class="cabinet-grid">
+<aside class="profile-sidebar">
+<div class="avatar" id="cabinet-avatar">K</div>
+<div class="profile-name" id="cab-name">Kitobxon</div>
+<div class="profile-email" id="cab-email">kitobxon@library.uz</div>
+<span class="profile-badge" id="profile-badge"><i class="fa-solid fa-user-tag"></i> Xaridor</span>
+<div class="reading-streak"><div class="streak-num" id="streak-num">7</div><div class="streak-lbl"><i class="fa-solid fa-fire"></i> kun uzluksiz o'qish</div></div>
+<div class="profile-stats">
+<div class="p-stat"><span class="p-stat-num" id="stat-borrowed">0</span><span class="p-stat-lbl"><i class="fa-solid fa-book-open"></i> Olingan</span></div>
+<div class="p-stat"><span class="p-stat-num" id="stat-wish">0</span><span class="p-stat-lbl"><i class="fa-regular fa-heart"></i> Saqlangan</span></div>
+<div class="p-stat"><span class="p-stat-num" id="stat-cart">0</span><span class="p-stat-lbl"><i class="fa-solid fa-basket-shopping"></i> Savatcha</span></div>
+<div class="p-stat"><span class="p-stat-num" id="stat-read">0</span><span class="p-stat-lbl"><i class="fa-solid fa-check-circle"></i> O'qilgan</span></div>
+</div>
+<div class="sidebar-nav">
+<div class="sidebar-link active" onclick="app.switchTab('active')" id="tab-link-active"><i class="fa-solid fa-book-open"></i> Faol Kitoblar</div>
+<div class="sidebar-link" onclick="app.switchTab('wish')" id="tab-link-wish"><i class="fa-regular fa-heart"></i> Saqlanganlar</div>
+<div class="sidebar-link" onclick="app.switchTab('history')" id="tab-link-history"><i class="fa-solid fa-clock-rotate-left"></i> Tarix</div>
+<div class="sidebar-link" onclick="app.switchTab('settings')" id="tab-link-settings"><i class="fa-solid fa-gear"></i> Sozlamalar</div>
+<div class="sidebar-link" id="seller-panel-link" style="display:none;" onclick="app.switchTab('seller')"><i class="fa-solid fa-store"></i> Sotuvchi paneli</div>
+</div>
+<button class="btn btn-danger btn-full btn-sm" onclick="app.logout()"><i class="fa-solid fa-right-from-bracket"></i> Chiqish</button>
+</aside>
+<div class="dashboard">
+<div class="dash-tab-bar">
+<div class="dash-tab active" onclick="app.switchTab('active')" id="dash-tab-active">Faol Kitoblar</div>
+<div class="dash-tab" onclick="app.switchTab('wish')" id="dash-tab-wish">Saqlanganlar</div>
+<div class="dash-tab" onclick="app.switchTab('history')" id="dash-tab-history">Tarix</div>
+<div class="dash-tab" onclick="app.switchTab('settings')" id="dash-tab-settings">Sozlamalar</div>
+<div class="dash-tab" id="dash-tab-seller" style="display:none;" onclick="app.switchTab('seller')">Sotuvchi</div>
+</div>
+<div class="dash-panel active" id="panel-active"><div class="section-title"><i class="fa-solid fa-fire"></i> O'qilayotgan kitoblar</div><div id="active-books-list"></div><div class="membership-card" id="membership-card"></div></div>
+<div class="dash-panel" id="panel-wish"><div class="section-title"><i class="fa-regular fa-heart"></i> Saqlangan kitoblar</div><div class="wishlist-grid" id="wishlist-grid"></div></div>
+<div class="dash-panel" id="panel-history"><div class="section-title"><i class="fa-solid fa-clock-rotate-left"></i> O'qish tarixi</div><div id="history-list"></div></div>
+<div class="dash-panel" id="panel-settings"><div class="section-title"><i class="fa-solid fa-pen"></i> Profil Ma'lumotlari</div><div class="settings-form"><div class="form-group"><label>To'liq Ism</label><input type="text" class="form-input" id="edit-name"></div><div class="form-group"><label>Foydalanuvchi nomi</label><input type="text" class="form-input" id="edit-user"></div><div class="form-group"><label>Email</label><input type="email" class="form-input" id="edit-email"></div><div class="form-group"><label>Telefon</label><input type="tel" class="form-input" id="edit-phone"></div><div class="form-group full"><label>Bio</label><textarea class="form-input" rows="3" id="edit-bio"></textarea></div><div class="full"><button class="btn btn-gold btn-full" onclick="app.saveSettings()"><i class="fa-solid fa-floppy-disk"></i> O'zgarishlarni Saqlash</button></div></div></div>
+<div class="dash-panel" id="panel-seller"><div class="section-title"><i class="fa-solid fa-store"></i> Sotuvchi kabineti</div><div id="seller-content"></div></div>
+</div>
+</div>
+</div>
+</section>
+<footer id="site-footer">
+<div class="container"><div class="footer-grid"><div class="footer-brand"><div class="logo" style="font-size:1.4rem;"><div class="logo-icon"><i class="fa-solid fa-feather-pointed"></i></div><span class="logo-text">Kitobxona</span></div><p>O'zbekistonning eng zamonaviy raqamli kutubxonasi.</p><div class="footer-social"><a class="social-btn" href="#"><i class="fa-brands fa-telegram"></i></a><a class="social-btn" href="#"><i class="fa-brands fa-instagram"></i></a><a class="social-btn" href="#"><i class="fa-brands fa-youtube"></i></a><a class="social-btn" href="#"><i class="fa-brands fa-twitter"></i></a></div></div><div class="footer-col"><h4>Katalog</h4><a href="#">Bepul Kitoblar</a><a href="#">Premium Nashrlar</a><a href="#">Yangi Chiqqanlar</a><a href="#">Top Reytinglar</a></div><div class="footer-col"><h4>Janrlar</h4><a href="#">Fantastika</a><a href="#">Tarix</a><a href="#">Psixologiya</a><a href="#">Klassika</a></div><div class="footer-col"><h4>Yordam</h4><a href="#">Biz Haqimizda</a><a href="#">Aloqa</a><a href="#">FAQ</a><a href="#">Shartlar</a></div></div><div class="footer-bottom"><span>© 2025–2026 Kitobxona. Barcha huquqlar himoyalangan.</span><span style="font-family:var(--font-mono);">v3.1 — Kitob olami</span></div></div>
+</footer>
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cart-overlay" onclick="app.closeCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+<div class="cart-head"><h3><i class="fa-solid fa-basket-shopping"></i> Savatcha</h3><div><button class="icon-btn" onclick="app.clearCart()" style="width:34px;height:34px; margin-right:8px;"><i class="fa-solid fa-trash-can"></i></button><button class="icon-btn" onclick="app.closeCart()"><i class="fa-solid fa-xmark"></i></button></div></div>
+<div class="cart-body" id="cart-body"></div>
+<div class="cart-foot"><div class="cart-total-row"><span>Jami:</span><span class="amount" id="cart-total">$0.00</span></div><button class="btn btn-gold btn-full btn-lg" onclick="app.openCheckout()"><i class="fa-solid fa-credit-card"></i> Rasmiylashtirish</button></div>
+</div>
+<!-- Format Selection Modal -->
+<div class="modal-overlay format-modal" id="format-overlay" onclick="if(event.target===this)app.closeFormatModal()">
+<div class="modal-box">
+<button class="close-modal" onclick="app.closeFormatModal()"><i class="fa-solid fa-xmark"></i></button>
+<div class="modal-head">
+<h2><i class="fa-solid fa-file-lines" style="color:var(--gold); margin-right:8px;"></i> Kitob Formatini Tanlang</h2>
+<p id="format-book-title">Kitob nomi</p>
+</div>
+<div class="format-options">
+<div class="format-option" data-format="pdf" onclick="app.selectFormat('pdf')">
+<div class="format-info">
+<span class="format-name"><i class="fa-solid fa-file-pdf" style="color:var(--danger); margin-right:6px;"></i> PDF Versiya</span>
+<span class="format-desc">Elektron format, barcha qurilmalarda o'qish mumkin</span>
+</div>
+<span class="format-price cheaper" id="pdf-price">$4.99</span>
+</div>
+<div class="format-option" data-format="physical" onclick="app.selectFormat('physical')">
+<div class="format-info">
+<span class="format-name"><i class="fa-solid fa-box-open" style="color:var(--gold); margin-right:6px;"></i> Fizik Kitob</span>
+<span class="format-desc">Qog'oz nashr, uyga yetkazib berish bilan</span>
+</div>
+<span class="format-price" id="physical-price">$14.99</span>
+</div>
+</div>
+<button class="btn btn-gold btn-full" id="confirm-format-btn" onclick="app.confirmFormatSelection()" disabled>Tanlovni tasdiqlash</button>
+</div>
+</div>
+<!-- Unified Auth Modal -->
+<div class="modal-overlay" id="auth-overlay" onclick="if(event.target===this)app.closeAuth()"><div class="modal-box"><button class="close-modal" onclick="app.closeAuth()"><i class="fa-solid fa-xmark"></i></button><div class="dash-tab-bar" style="margin-bottom:16px;"><div class="dash-tab active" id="auth-tab-login" onclick="app.switchAuthTab('login')">Kirish</div><div class="dash-tab" id="auth-tab-register" onclick="app.switchAuthTab('register')">Ro'yxatdan o'tish</div></div><div id="auth-login-panel"><form onsubmit="app.handleLogin(event)"><div class="form-group"><label>Foydalanuvchi nomi</label><input type="text" class="form-input" id="login-user" placeholder="kitobxon"></div><div class="form-group"><label>Parol</label><input type="password" class="form-input" id="login-pass" placeholder="••••••"></div><div class="form-group" style="display:flex; gap:12px; align-items:center;"><label><input type="checkbox" id="remember-me"> Eslab qolish</label></div><button type="submit" class="btn btn-gold btn-full">Kirish</button></form></div><div id="auth-register-panel" style="display:none;"><form onsubmit="app.handleRegister(event)"><div class="form-group"><label>Telefon raqam</label><input type="tel" class="form-input" id="reg-phone" placeholder="+998 90 123 45 67"></div><div class="form-group"><label>Foydalanuvchi nomi</label><input type="text" class="form-input" id="reg-username" required></div><div class="form-group"><label>Parol</label><input type="password" class="form-input" id="reg-password" required></div><div class="form-group"><label><input type="checkbox" id="reg-remember"> Eslab qolish</label></div><div class="form-group"><div style="display:flex; gap:12px; margin-bottom:20px;"><button type="button" class="btn btn-ghost" id="user-type-buyer" onclick="app.setUserType('buyer')"><i class="fa-solid fa-bag-shopping"></i> Xaridor</button><button type="button" class="btn btn-ghost" id="user-type-seller" onclick="app.setUserType('seller')"><i class="fa-solid fa-box"></i> Sotuvchi</button></div><div id="seller-fields" style="display:none;"><div class="form-group"><label>Passport seriya va raqam</label><input type="text" class="form-input" id="reg-passport" placeholder="AA 1234567"></div><div class="form-group"><label>Doimiy turar joy</label><input type="text" class="form-input" id="reg-address" placeholder="Toshkent, Chilonzor ..."></div></div></div><div class="social-login-row"><button type="button" class="social-btn-icon" onclick="app.socialRegister('google')"><i class="fa-brands fa-google"></i></button><button type="button" class="social-btn-icon" onclick="app.socialRegister('apple')"><i class="fa-brands fa-apple"></i></button><button type="button" class="social-btn-icon" onclick="app.socialRegister('facebook')"><i class="fa-brands fa-facebook-f"></i></button></div><button type="submit" class="btn btn-gold btn-full">Ro'yxatdan o'tish</button></form></div></div></div>
+<div class="modal-overlay" id="premium-overlay" onclick="if(event.target===this)app.closePremium()"><div class="modal-box"><button class="close-modal" onclick="app.closePremium()"><i class="fa-solid fa-xmark"></i></button><div class="modal-head"><h2><i class="fa-solid fa-crown" style="color:var(--gold); margin-right:8px;"></i> Premium Kitob</h2><p>Bu kitob faqat Premium a'zolar uchun</p></div><div class="premium-prompt"><i class="fa-solid fa-crown"></i><p>Premium obuna bilan barcha eksklyuziv kitoblarga cheksiz kirish imkoniyatiga ega bo'ling!</p><button class="btn btn-gold btn-full" onclick="app.initiatePremiumUpgrade()">Upgrade — Birinchi oy bepul</button></div></div></div>
+<div class="detail-overlay" id="detail-overlay" onclick="if(event.target===this)app.closeDetail()"><div class="detail-modal" id="detail-modal"><button class="close-detail" onclick="app.closeDetail()"><i class="fa-solid fa-xmark"></i></button></div></div>
+<div class="notif-stack" id="notif-stack"></div>
+<!-- Checkout Modal -->
+<div class="modal-overlay" id="checkout-overlay" onclick="if(event.target===this)app.closeCheckout()"><div class="modal-box" style="max-width:560px;"><button class="close-modal" onclick="app.closeCheckout()"><i class="fa-solid fa-xmark"></i></button><div class="modal-head"><h2>Buyurtma Rasmiylashtirish</h2><p>To'lov usulini tanlang</p></div><div class="form-group"><label>To'lov tizimi</label><div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;"><button class="btn btn-ghost" onclick="app.selectPayment('click')">Click</button><button class="btn btn-ghost" onclick="app.selectPayment('payme')">Payme</button><button class="btn btn-ghost" onclick="app.selectPayment('uzcard')">Uzcard/Humo</button><button class="btn btn-ghost" onclick="app.selectPayment('visa')">Visa</button><button class="btn btn-ghost" onclick="app.selectPayment('cash')">Naqt pul</button></div></div><div id="card-form" style="display:none; margin-top:20px;"><div class="form-group"><label>Karta raqami</label><input type="text" class="form-input" id="card-number" placeholder="**** **** **** ****"></div><div class="form-group"><label>Amal qilish muddati</label><input type="text" class="form-input" id="card-expiry" placeholder="MM/YY"></div><div class="form-group"><label>CVV</label><input type="password" class="form-input" id="card-cvv" placeholder="***"></div></div><div class="cart-total-row" style="margin:16px 0;"><span>Umumiy summa:</span><span class="amount" id="checkout-total">$0.00</span></div><button class="btn btn-gold btn-full" id="confirm-order-btn" onclick="app.confirmOrder()">Buyurtmani tasdiqlash</button></div></div>
+<!-- Admin prompt overlay -->
+<div class="modal-overlay" id="admin-prompt-overlay" onclick="if(event.target===this)app.closeAdminPrompt()"><div class="modal-box"><button class="close-modal" onclick="app.closeAdminPrompt()"><i class="fa-solid fa-xmark"></i></button><div class="modal-head"><h2><i class="fa-solid fa-shield-halved" style="color:var(--gold); margin-right:8px;"></i> Admin tekshiruvi</h2><p>Siz adminmisiz?</p></div><div style="display:flex; gap:12px; justify-content:center;"><button class="btn btn-gold" onclick="app.verifyAdmin()">Ha</button><button class="btn btn-ghost" onclick="app.closeAdminPrompt()">Yo'q</button></div></div></div>
+
+
+<script src="js.js"></script>
+</body>
+</html>
